@@ -26,7 +26,7 @@
 
 ### 计时和留痕（所有 Agent 强制）
 
-- **统一时区（硬约束）：** Lead、Engineer、Reviewer、子任务、UI/UX Reviewer、`TASKS.md` 和最终报告的**所有新时间戳**必须使用仓库同一有效时区。优先遵循既有根 `AGENTS.md` 非托管段明确的 IANA 时区和 UTC 偏移（如 Knife-Zip 经用户确认的 `Asia/Shanghai` UTC+08:00），否则默认东京 `Asia/Tokyo`（JST，UTC+09:00）。以真实时钟取得事件瞬时点并换算；格式 `YYYY-MM-DD HH:MM:SS <offset> zone=<IANA-zone>`。若仓库时区规则含混或彼此冲突，标 `BLOCKED` 请求用户确认，禁止修改非托管规则或只替换偏移标签。
+- **统一时区（硬约束）：** Lead、Engineer、Reviewer、子任务、UI/UX Reviewer、`TASKS.md` 和最终报告的**所有新时间戳**必须使用仓库同一有效时区。优先遵循既有根 `AGENTS.md` 非托管段明确的 IANA 时区和 UTC 偏移（如经用户确认的 `Asia/Shanghai` UTC+08:00），否则默认东京 `Asia/Tokyo`（JST，UTC+09:00）。以真实时钟取得事件瞬时点并换算；格式 `YYYY-MM-DD HH:MM:SS <offset> zone=<IANA-zone>`。若仓库时区规则含混或彼此冲突，标 `BLOCKED` 请求用户确认，禁止修改非托管规则或只替换偏移标签。
 - **每轮启动：** 每个角色在实际开始时读取时刻，按仓库有效时区输出 `[START] role=... time=YYYY-MM-DD HH:MM:SS <offset> zone=<IANA-zone>`；Lead 立即启动本轮总计时。
 - **每轮结束、暂停或阻塞：** 各角色输出换算成仓库有效时区的真实结束时间和本轮耗时 `HH:MM:SS`；Lead 同时输出当前总体历时。任何已完成且可测量的小任务额外记录同一时区的开始、结束及耗时。工时不因时区转换而改变。
 - **总任务计时：** 首次启动时间以仓库有效时区记录到 `TASKS.md` 或现有任务台账；多轮续接不得重置。对历史其他合法偏移的首次启动时间，**保留原始瞬时点/出处，按需增加仓库时区的展示值，不得改变任务起点**。最终完成时以该时区展示首次开始、最终结束、总体墙钟历时；暂停与等待包含在内。另计活跃执行时间须单独标示，**不能把并行 Agent 的耗时相加当作总体历时**。

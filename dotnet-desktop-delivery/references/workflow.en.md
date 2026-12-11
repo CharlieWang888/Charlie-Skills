@@ -11,7 +11,7 @@ Packaging, testing, and localization practices for **.NET desktop applications**
 | **Cross-platform** | Ship one codebase to Windows / macOS / Linux by switching the RuntimeIdentifier (`win-x64` / `osx-arm64` / `linux-x64`) |
 | **Headless end-to-end testing** | `Avalonia.Headless` runs real UI tests on environments without a display (CI / servers) - no RDP, no interactive desktop session required |
 
-> The patterns in this skill apply equally to WPF and WinForms. Differences are flagged as "WPF note" in each section. The reference implementation comes from a production .NET 8 + WPF project (PersonalNavigator); source files and line numbers are cited so claims can be verified.
+> The patterns in this skill apply equally to WPF and WinForms. Differences are flagged as "WPF note" in each section. The reference implementation comes from a .NET 8 + WPF project; the corresponding files and steps are cited so claims can be verified.
 
 ---
 
@@ -496,7 +496,7 @@ Installer/
 
 ```
 StorePackaging/
-├── PersonalNavigator.Store.wapproj        # Windows Application Packaging Project
+├── MyApp.Store.wapproj                    # Windows Application Packaging Project
 ├── Package.appxmanifest.template          # placeholder template (committed)
 └── Package.appxmanifest                   # generated output (not committed, add to .gitignore)
 ```

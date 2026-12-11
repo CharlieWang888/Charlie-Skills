@@ -11,7 +11,7 @@
 | **跨平台** | 一套代码发布 Windows / macOS / Linux，只需切换 RuntimeIdentifier（`win-x64` / `osx-arm64` / `linux-x64`） |
 | **Headless 端到端测试** | `Avalonia.Headless` 可在无显示器的环境（CI / 服务器）直接跑真实 UI 测试，无需 RDP、无需交互式桌面会话 |
 
-> 本 skill 的模式同样适用于 WPF 与 WinForms。差异点已在各章节用「WPF 注意」标注。参考实现来自一个 .NET 8 + WPF 的生产项目（PersonalNavigator），文中标注了具体文件与行号以便回溯。
+> 本 skill 的模式同样适用于 WPF 与 WinForms。差异点已在各章节用「WPF 注意」标注。参考实现来自一个 .NET 8 + WPF 项目，文中标注了对应文件与步骤以便回溯。
 
 ---
 
@@ -496,7 +496,7 @@ Installer/
 
 ```
 StorePackaging/
-├── PersonalNavigator.Store.wapproj        # Windows Application Packaging Project
+├── MyApp.Store.wapproj                    # Windows Application Packaging Project
 ├── Package.appxmanifest.template          # 占位符模板（入库）
 └── Package.appxmanifest                   # 生成物（不入库，加入 .gitignore）
 ```
