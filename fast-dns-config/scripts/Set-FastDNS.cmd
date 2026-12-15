@@ -47,7 +47,7 @@ set "TESTMODE=0"
 if /i "%~1"=="/test" set "TESTMODE=1"
 
 echo ============================================================
-echo     公共 DNS 自动测速 + 配置  (全区域混排, 取最快 6 个)
+echo     公共 DNS 自动测速 + 配置  （全区域混排, 取最快 6 个）
 echo ============================================================
 echo   目标网卡 : %IFACE%
 if "%TESTMODE%"=="1" (echo   运行模式 : 测试模式, 不修改 DNS) else (echo   运行模式 : 完整配置)
@@ -80,7 +80,7 @@ for /f "skip=3 tokens=2,3*" %%a in ('netsh interface show interface 2^>nul') do 
 )
 if defined VPN_FOUND (
   echo.
-  echo   [!] 检测到疑似 VPN / 虚拟网卡 (TAP/TUN/WireGuard/Clash 等)。
+  echo   [!] 检测到疑似 VPN / 虚拟网卡 （TAP/TUN/WireGuard/Clash 等）。
   echo       开着 VPN 时 ping 测速会走隧道而失真, 写入的 DNS 也可能被接管。
   echo       强烈建议先完全退出 VPN, 再重新运行本脚本。
   echo.
@@ -94,7 +94,7 @@ if defined VPN_FOUND (
 
 REM ---- 写入前: 清除本机 DNS 缓存 ----
 if not "%TESTMODE%"=="1" (
-  echo [*] 清除旧 DNS 缓存 (写入前) ...
+  echo [*] 清除旧 DNS 缓存 （写入前） ...
   ipconfig /flushdns >nul 2>&1
 )
 
@@ -110,7 +110,7 @@ if "!n1!"=="0" if "!n2!"=="0" (
   pause
   exit /b 1
 )
-echo   [OK] 网络连通 (baidu=!n1!  sina=!n2!), 继续测速。
+echo   [OK] 网络连通 （baidu=!n1!  sina=!n2!）, 继续测速。
 
 REM ---- [2/4] 全区域混排测速 ----
 echo.
@@ -183,7 +183,7 @@ call :measure 185.222.222.222   DNS.SB      "!TMP_ALL!"
 
 REM ---- [3/4] 选出最快的 6 个 (全区域混排) ----
 echo.
-echo [3/4] 测速结果排序 (全区域混排):
+echo [3/4] 测速结果排序 （全区域混排）:
 echo.
 echo   --- 延迟最快的前 6 ---
 set /a i=0
@@ -194,7 +194,7 @@ for /f "tokens=1,2,3,4" %%a in ('sort "!TMP_ALL!"') do (
     echo     !i!. %%b  %%c  [%%d ms]
   )
 )
-if !i!==0 echo     (无可用 DNS)
+if !i!==0 echo     （无可用 DNS）
 set /a total=i
 echo.
 echo   共选出 !total! 个 DNS。
@@ -225,7 +225,7 @@ if defined D6 netsh interface ipv4 add dns name="%IFACE%" address=!D6! index=6 >
 
 REM ---- 写入后: 再次清除缓存, 让新 DNS 立即生效 ----
 echo.
-echo [*] 清除 DNS 缓存 (写入后), 使新配置立即生效 ...
+echo [*] 清除 DNS 缓存 （写入后）, 使新配置立即生效 ...
 ipconfig /flushdns >nul 2>&1
 
 echo.
