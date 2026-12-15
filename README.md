@@ -16,6 +16,7 @@ CodeBuddy Skills 集合 · A collection of CodeBuddy skills.
 | [windows-troubleshooting](windows-troubleshooting/) | 简体中文 | Windows 系统问题知识库：按「症状 → 机制 → 配置 → 修复」排查 Explorer 外壳问题；已收录[快捷方式图标左下角黑块](windows-troubleshooting/references/shortcut-icon-black-square.md)（主题软件改写 Shell Icons\29 导致） |
 | [this-pc-third-party-icons](this-pc-third-party-icons/) | 简体中文 | 移除/恢复「此电脑」里被第三方软件注入的图标（百度网盘等），含只读枚举、备份后删除、生成恢复 .reg；实测 GUID 见 [known-guids.md](this-pc-third-party-icons/references/known-guids.md) |
 | [windows-power-tools](windows-power-tools/) | 简体中文 | Windows 电源小工具库：睡眠(S3)/休眠(S4)脚本、通用 COM 桌面快捷方式生成器、纯标准库电源图标生成器；状态差异与常见坑见 [power-states.md](windows-power-tools/references/power-states.md) |
+| [fast-dns-config](fast-dns-config/) | 简体中文 | 公共 DNS 自动测速与配置：全区域候选池混排测速取最快前 6、写入前后 flushdns、VPN 检测与网卡自动检测；VPN 影响见 [vpn-impact.md](fast-dns-config/references/vpn-impact.md)，候选清单与来源见 [public-dns-list.md](fast-dns-config/references/public-dns-list.md) |
 
 ## 安装 / Install
 
