@@ -18,6 +18,8 @@ REM
 REM  候选池来源: 云厂商/大厂 DNS 均有一手官方来源；运营商"全国通用"
 REM    地址来自第三方汇编、仅供实测参考；华为云/京东云只有权威 DNS
 REM    （非递归），故未纳入。
+REM  部分运营商及公共 DNS 地址参考自 Kukaina/DnsTools 项目:
+REM    https://github.com/Kukaina/DnsTools/
 REM
 REM  注意: 全区域混排时, 国内节点延迟天然低, 前 6 名通常是国内 DNS,
 REM    国外节点很难入选。这是"混排"策略的预期表现, 非故障。

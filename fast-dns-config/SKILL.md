@@ -10,6 +10,8 @@ agent_created: true
 
 一个开箱即用的 Windows 批处理脚本：ping 测速一大批公共 DNS（中国大陆 / 港澳台 / 亚洲 / 美国 / 欧洲），按延迟排序取最快的前 6 个写入指定网卡，并在写入前后各执行一次 `ipconfig /flushdns`。脚本自包含、零第三方依赖、不含任何机器相关的绝对路径。
 
+> **来源声明**：本工具的部分公共 DNS 与运营商 DNS 地址参考自开源项目 [Kukaina/DnsTools](https://github.com/Kukaina/DnsTools/)（一款内置 122 个常用 DNS 的测速与污染检测工具），在此致谢。候选清单的运营方、可靠性分级与更多来源见 `references/public-dns-list.md`。
+
 两个核心知识点：
 
 1. **DNS 客户端缓存会掩盖切换效果**。写入新 DNS 后，缓存里仍是通过旧 DNS 解析出的域名记录，不 flush 就可能"看起来解析正常"却根本没走新服务器。所以写入前后各 flush 一次。
